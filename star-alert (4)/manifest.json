@@ -17,14 +17,15 @@
     "https://*.starcineplex.com/*",
     "https://api.telegram.org/*",
     "https://api.kichole.com/*",
-    "https://*.kichole.com/*"
+    "https://*.kichole.com/*",
+    "https://*.vercel.app/*"
   ],
   "background": {
     "service_worker": "background.js"
   },
   "options_page": "options.html",
   "action": {
-    "default_title": "Ticket Alert \u2014 click to open settings / stop the alarm"
+    "default_title": "Ticket Alert — click to open settings / stop the alarm"
   },
   "icons": {
     "16": "icons/icon16.png",
