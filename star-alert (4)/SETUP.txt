@@ -1,0 +1,14 @@
+STAR CINEPLEX TICKET ALERT v3 - setup (5 minutes)
+
+1. Unzip. chrome://extensions -> Developer mode ON -> "Load unpacked" -> choose the folder that directly contains manifest.json.
+   (Remove any older copy first.)
+2. Click the extension icon -> Settings. Alerts tab:
+   - paste the BotFather token, press "Detect chats", "Send test message".
+   - "Who gets which hall": tick the halls each person should receive (default: everyone gets all 6).
+3. Halls tab (ranking) and Rules tab (seats, price, format, movie keyword = doomsday).
+4. Test tab -> "Run automatic test". It picks a movie that is on sale today, sends real per-hall messages, rings the alarm.
+   Open one of the seat links: a purple "Your seats" panel must appear on the seat page.
+5. Dashboard must be green. Keep Chrome open and the PC awake. Do not close the pinned starcineplex.com tab.
+   Turn off Chrome "Memory Saver" for starcineplex.com.
+Stopping the alarm: notification button "Stop alarm", click the notification, click the extension icon, or the Dashboard button.
+This tool only alerts and highlights. It never holds seats, opens checkout, logs in or pays.

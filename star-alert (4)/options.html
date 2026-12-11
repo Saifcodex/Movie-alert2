@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Star Cineplex Ticket Alert</title>
+<style>
+:root{--bg:#f4f3f8;--card:#fff;--t:#1d1b26;--m:#6b6880;--b:#e3e1ec;--p:#6d28d9;--p2:#ede9fe;--ok:#15803d;--okb:#dcfce7;--wa:#b45309;--wab:#fef3c7;--er:#b91c1c;--erb:#fee2e2}
+@media(prefers-color-scheme:dark){:root{--bg:#111016;--card:#1b1a23;--t:#ecebf3;--m:#9a98ad;--b:#2d2b3a;--p:#a78bfa;--p2:#2a2342;--ok:#4ade80;--okb:#12301e;--wa:#fbbf24;--wab:#3a2c0b;--er:#f87171;--erb:#3b1414}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--t)}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--b);padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0;display:flex;gap:8px;align-items:center}
+nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}nav button{background:none;border:0;color:var(--m);padding:7px 12px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+nav button.on{background:var(--p2);color:var(--p)}nav button:hover{color:var(--p)}
+#saved{font-size:12px;color:var(--m)}
+main{max-width:1000px;margin:18px auto;padding:0 14px 60px}.tab{display:none}.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--b);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.card h2{margin:0 0 4px;font-size:15px}.card p.sub{margin:0 0 12px;color:var(--m);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+label.f{display:flex;flex-direction:column;gap:4px}label.f>span{font-weight:600;font-size:12px}label.f small{color:var(--m);font-size:11.5px}
+label.chk{flex-direction:row;align-items:flex-start;gap:9px}label.chk input{margin-top:2px}label.chk div{display:flex;flex-direction:column}
+input[type=text],input[type=number],input[type=password],select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--p);outline-offset:0}input[type=checkbox]{width:17px;height:17px;accent-color:var(--p)}
+button.btn{font:inherit;font-weight:600;padding:8px 14px;border-radius:9px;border:1px solid var(--p);background:var(--p);color:#fff;cursor:pointer}
+button.btn.s{background:transparent;color:var(--p)}button.btn.d{background:var(--er);border-color:var(--er)}button.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}.b-ok{background:var(--okb);color:var(--ok)}.b-wa{background:var(--wab);color:var(--wa)}.b-er{background:var(--erb);color:var(--er)}.b-m{background:var(--p2);color:var(--p)}
+.check{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--b);align-items:flex-start}.check:last-child{border:0}.check b{display:block}.check small{color:var(--m)}
+table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;color:var(--m);font-size:12px;font-weight:600}td,th{padding:8px 6px;border-bottom:1px solid var(--b);vertical-align:top}
+a{color:var(--p)}details.hall{border:1px solid var(--b);border-radius:12px;margin:10px 0;background:var(--bg)}
+details.hall>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}details.hall>summary::-webkit-details-marker{display:none}
+details.hall .rank{background:var(--p);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+details.hall .meta{color:var(--m);font-size:12px;flex:1}details.hall .body{padding:0 14px 14px}
+.bubble{background:#1f2a37;color:#e8eef5;border-radius:14px;padding:12px 14px;max-width:480px;white-space:pre-wrap;font-size:13px;line-height:1.5}.bubble a{color:#7cc4ff}
+pre{white-space:pre-wrap;word-break:break-all;background:var(--bg);padding:10px;border-radius:8px;font-size:12px;max-height:260px;overflow:auto}
+.steps{margin:0;padding-left:20px}.steps li{margin:6px 0}.pass{color:var(--ok);font-weight:700}.fail{color:var(--er);font-weight:700}
+.big{font-size:20px;font-weight:800;margin:0}.muted{color:var(--m)}
+</style></head><body>
+<header><h1>🎟 Ticket Alert <span class="badge b-m">alert only</span></h1><nav id="nav"></nav><span id="saved"></span></header>
+<main>
+<section class="tab" id="t-dash"></section><section class="tab" id="t-halls"></section><section class="tab" id="t-rules"></section>
+<section class="tab" id="t-alerts"></section><section class="tab" id="t-test"></section><section class="tab" id="t-history"></section><section class="tab" id="t-adv"></section>
+</main>
+<script src="lib.js"></script><script src="options.js"></script></body></html>

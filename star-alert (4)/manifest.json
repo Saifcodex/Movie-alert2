@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "Star Cineplex Ticket Alert",
+  "version": "3.0.1",
+  "description": "Tells you on Telegram the moment your movie goes on sale, with the first-show seat link for each of your ranked halls. Alert only: never books, holds or pays.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "offscreen",
+    "scripting",
+    "tabs",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://starcineplex.com/*",
+    "https://*.starcineplex.com/*",
+    "https://api.telegram.org/*",
+    "https://api.kichole.com/*",
+    "https://*.kichole.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "action": {
+    "default_title": "Ticket Alert \u2014 click to open settings / stop the alarm"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://starcineplex.com/*",
+        "https://*.starcineplex.com/*"
+      ],
+      "js": [
+        "sniffer_main.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://starcineplex.com/*",
+        "https://*.starcineplex.com/*"
+      ],
+      "js": [
+        "sniffer_bridge.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://starcineplex.com/shows/*",
+        "https://*.starcineplex.com/shows/*"
+      ],
+      "js": [
+        "seatpanel.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
